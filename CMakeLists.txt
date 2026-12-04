@@ -56,6 +56,12 @@ if(YOKAI_BUILD_TESTS)
                 "${Python_EXECUTABLE}" -m unittest discover -s tests -p test_python.py)
         set_tests_properties(yokai_python PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+        add_test(NAME yokai_rule_regression
+            COMMAND ${CMAKE_COMMAND} -E env
+                "PYTHONPATH=$<TARGET_FILE_DIR:_yokai>"
+                "${Python_EXECUTABLE}" -m unittest discover -s tests -p test_rules.py)
+        set_tests_properties(yokai_rule_regression PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
         add_test(NAME yokai_pybind
             COMMAND ${CMAKE_COMMAND} -E env
                 "PYTHONPATH=$<TARGET_FILE_DIR:_yokai>"

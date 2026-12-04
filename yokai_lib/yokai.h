@@ -52,7 +52,7 @@ class State {
  public:
   // The variant must be supported and the player count must be in [2, 4].
   explicit State(Variant variant = Variant::kGrid9, int players = 2,
-                 std::uint64_t seed = 0, bool past_colors_revealed = false);
+                 std::uint64_t seed = 0);
   void Reset(std::uint64_t seed);
   // Returns false for an invalid deal and leaves this state unchanged.
   [[nodiscard]] bool Reset(const Deal& deal);
@@ -101,6 +101,7 @@ class State {
   Deal deal_;
   std::array<std::uint8_t, kMaxCards> positions_{};
   std::array<Bits, kMaxCards> adjacency_{};
+  // Episode history also used to reward first-time peeks.
   std::array<Bits, kMaxPlayers> seen_{};
   std::array<std::int8_t, kMaxHints> hint_targets_{};
   Bits opened_ = 0;
@@ -119,7 +120,6 @@ class State {
   std::uint8_t steps_ = 0;
   std::int16_t last_action_ = -1;
   bool terminal_ = false;
-  bool past_colors_revealed_;
 };
 
 }  // namespace yokai

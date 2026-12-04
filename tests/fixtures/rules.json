@@ -1,0 +1,1729 @@
+{
+  "format_version": 1,
+  "cases": [
+    {
+      "name": "successful_early_end",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 20,
+        "dense_reward": 0,
+        "clusters": 3
+      }
+    },
+    {
+      "name": "failed_early_end",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        1
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -4,
+        "clusters": 0
+      }
+    },
+    {
+      "name": "exhaust_hints_with_wrong_placement",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          0,
+          4,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          1,
+          3,
+          4
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          2,
+          5,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          3,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          3,
+          4,
+          4
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 2,
+        "dense_reward": 1,
+        "clusters": 3
+      }
+    },
+    {
+      "name": "early_end_after_wrong_hint",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          0,
+          4,
+          3
+        ],
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 14,
+        "dense_reward": 0,
+        "clusters": 3
+      }
+    },
+    {
+      "name": "board_edge_top",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          2,
+          1,
+          4
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          6,
+          0,
+          4
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -2,
+        "clusters": 2
+      }
+    },
+    {
+      "name": "board_edge_bottom",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          6,
+          6,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          8,
+          7,
+          4
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          8,
+          4
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -2,
+        "clusters": 2
+      }
+    },
+    {
+      "name": "board_edge_left",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          4,
+          2
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          6,
+          4,
+          1
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          2,
+          4,
+          0
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -3,
+        "clusters": 1
+      }
+    },
+    {
+      "name": "board_edge_right",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          2,
+          4,
+          6
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          8,
+          4,
+          7
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          4,
+          8
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -3,
+        "clusters": 1
+      }
+    },
+    {
+      "name": "configuration_9_2",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 20,
+        "dense_reward": 0,
+        "clusters": 3
+      }
+    },
+    {
+      "name": "configuration_9_3",
+      "variant": 9,
+      "players": 3,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 25,
+        "dense_reward": 0,
+        "clusters": 3
+      }
+    },
+    {
+      "name": "configuration_9_4",
+      "variant": 9,
+      "players": 4,
+      "colors": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hints": [
+        1,
+        2,
+        4,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 30,
+        "dense_reward": 0,
+        "clusters": 3
+      }
+    },
+    {
+      "name": "configuration_16_2",
+      "variant": 16,
+      "players": 2,
+      "colors": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "hints": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        11
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 35,
+        "dense_reward": 0,
+        "clusters": 4
+      }
+    },
+    {
+      "name": "configuration_16_3",
+      "variant": 16,
+      "players": 3,
+      "colors": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "hints": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        11
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 35,
+        "dense_reward": 0,
+        "clusters": 4
+      }
+    },
+    {
+      "name": "configuration_16_4",
+      "variant": 16,
+      "players": 4,
+      "colors": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "hints": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        11
+      ],
+      "actions": [
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 35,
+        "dense_reward": 0,
+        "clusters": 4
+      }
+    },
+    {
+      "name": "exhaust_16_hints_negative_success_score",
+      "variant": 16,
+      "players": 4,
+      "colors": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "hints": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        11
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          0,
+          4,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          1,
+          4,
+          4
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          2,
+          5,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          3,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          3,
+          5,
+          4
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          4,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          4,
+          6,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          5,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          5,
+          6,
+          4
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          6,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          6,
+          4,
+          5
+        ]
+      ],
+      "expected_terminal": {
+        "reward": -1,
+        "dense_reward": 1,
+        "clusters": 4
+      }
+    },
+    {
+      "name": "failed_exhaustion_with_wrong_hint",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        1
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          0,
+          4,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          1,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          1,
+          3,
+          4
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          2,
+          5,
+          3
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          3,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          3,
+          4,
+          4
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -3,
+        "clusters": 0
+      }
+    },
+    {
+      "name": "failed_end_after_wrong_hint",
+      "variant": 9,
+      "players": 2,
+      "colors": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        1
+      ],
+      "hints": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "actions": [
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          2,
+          4
+        ],
+        [
+          "reveal",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          0,
+          -1,
+          -1
+        ],
+        [
+          "observe",
+          2,
+          -1,
+          -1
+        ],
+        [
+          "move",
+          0,
+          3,
+          3
+        ],
+        [
+          "place",
+          0,
+          4,
+          3
+        ],
+        [
+          "end",
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "expected_terminal": {
+        "reward": 0,
+        "dense_reward": -5,
+        "clusters": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,2140 @@
+{
+  "reference_commit": "7930c3041b01711c8a432c5161244f5ff7b3d682",
+  "python": "3.13.5",
+  "devices": [
+    "TFRT_CPU_0"
+  ],
+  "packages": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "flax": "0.10.6",
+    "chex": "0.1.89",
+    "gymnasium": "1.1.1",
+    "numpy": "2.1.3"
+  },
+  "results": [
+    {
+      "mode": "original",
+      "case": "successful_early_end",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "failed_early_end",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "exhaust_hints_with_wrong_placement",
+      "transitions": 32,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 4,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 14,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 22,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 30,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              1,
+              3,
+              6,
+              8,
+              9,
+              1067
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "early_end_after_wrong_hint",
+      "transitions": 9,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 1,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 0,
+            "count": 8,
+            "ids": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "board_edge_top",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 2,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 10,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              311,
+              364,
+              366,
+              473,
+              607,
+              609
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "board_edge_bottom",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 2,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              114,
+              124,
+              148,
+              158,
+              355,
+              363,
+              372,
+              391,
+              401,
+              474
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 10,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              139,
+              141,
+              275,
+              382,
+              384,
+              437
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "board_edge_left",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 2,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              356,
+              357,
+              363,
+              367,
+              371,
+              444,
+              452,
+              466,
+              474,
+              624
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 10,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              133,
+              364,
+              382,
+              445,
+              463,
+              619
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "board_edge_right",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 2,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              286,
+              296,
+              300,
+              310,
+              355,
+              356,
+              363,
+              367,
+              377,
+              628
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 10,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              129,
+              285,
+              303,
+              366,
+              384,
+              615
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "configuration_9_2",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "configuration_9_3",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 3
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "configuration_9_4",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 4
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 3,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "configuration_16_2",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 16,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "configuration_16_3",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 3
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 16,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "configuration_16_4",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 4
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 16,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 3,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "exhaust_16_hints_negative_success_score",
+      "transitions": 56,
+      "upstream_mask_rejected_actions": 7,
+      "differences": {
+        "legal_mask": 14,
+        "terminal_mask": 4
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 2,
+          "detail": {
+            "player": 0,
+            "count": 232,
+            "ids": [
+              41,
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 219,
+            "ids": [
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90,
+              91
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 10,
+          "detail": {
+            "player": 2,
+            "count": 217,
+            "ids": [
+              41,
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 14,
+          "detail": {
+            "player": 3,
+            "count": 204,
+            "ids": [
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90,
+              91
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 18,
+          "detail": {
+            "player": 0,
+            "count": 201,
+            "ids": [
+              41,
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 22,
+          "detail": {
+            "player": 1,
+            "count": 188,
+            "ids": [
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90,
+              91
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 26,
+          "detail": {
+            "player": 2,
+            "count": 186,
+            "ids": [
+              41,
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 30,
+          "detail": {
+            "player": 3,
+            "count": 173,
+            "ids": [
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90,
+              91
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 34,
+          "detail": {
+            "player": 0,
+            "count": 170,
+            "ids": [
+              41,
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 38,
+          "detail": {
+            "player": 1,
+            "count": 158,
+            "ids": [
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90,
+              91
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 42,
+          "detail": {
+            "player": 2,
+            "count": 158,
+            "ids": [
+              41,
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 46,
+          "detail": {
+            "player": 3,
+            "count": 144,
+            "ids": [
+              42,
+              43,
+              54,
+              59,
+              64,
+              69,
+              74,
+              79,
+              90,
+              91
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "failed_exhaustion_with_wrong_hint",
+      "transitions": 32,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 4,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 14,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 22,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "legal_mask",
+          "step": 30,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              1,
+              3,
+              6,
+              8,
+              9,
+              1067
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "case": "failed_end_after_wrong_hint",
+      "transitions": 9,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "legal_mask": 1,
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "legal_mask",
+          "step": 6,
+          "detail": {
+            "player": 1,
+            "count": 10,
+            "ids": [
+              347,
+              355,
+              372,
+              381,
+              391,
+              438,
+              590,
+              598,
+              628,
+              636
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 0,
+            "count": 8,
+            "ids": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "successful_early_end",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "failed_early_end",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "exhaust_hints_with_wrong_placement",
+      "transitions": 32,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              1,
+              3,
+              6,
+              8,
+              9,
+              1067
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "early_end_after_wrong_hint",
+      "transitions": 9,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 0,
+            "count": 8,
+            "ids": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "board_edge_top",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "board_edge_bottom",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "board_edge_left",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "board_edge_right",
+      "transitions": 13,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 13,
+          "detail": {
+            "player": 1,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "configuration_9_2",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "configuration_9_3",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 3
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "configuration_9_4",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 4
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 3,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "configuration_16_2",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 16,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "configuration_16_3",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 3
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 16,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "configuration_16_4",
+      "transitions": 1,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 4
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 0,
+            "count": 16,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 2,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 1,
+          "detail": {
+            "player": 3,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "exhaust_16_hints_negative_success_score",
+      "transitions": 56,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 4
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 56,
+          "detail": {
+            "player": 0,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 56,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 56,
+          "detail": {
+            "player": 2,
+            "count": 10,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              8,
+              11,
+              12,
+              15,
+              16,
+              2324
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 56,
+          "detail": {
+            "player": 3,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "failed_exhaustion_with_wrong_hint",
+      "transitions": 32,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 0,
+            "count": 6,
+            "ids": [
+              1,
+              3,
+              6,
+              8,
+              9,
+              1067
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 32,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "corrected_connectivity",
+      "case": "failed_end_after_wrong_hint",
+      "transitions": 9,
+      "upstream_mask_rejected_actions": 0,
+      "differences": {
+        "terminal_mask": 2
+      },
+      "examples": [
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 0,
+            "count": 8,
+            "ids": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "category": "terminal_mask",
+          "step": 9,
+          "detail": {
+            "player": 1,
+            "count": 1,
+            "ids": [
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "original": {
+      "cases": 17,
+      "transitions": 198,
+      "differences": {
+        "terminal_mask": 42,
+        "legal_mask": 32
+      },
+      "upstream_mask_rejected_actions": 7
+    },
+    "corrected_connectivity": {
+      "cases": 17,
+      "transitions": 198,
+      "differences": {
+        "terminal_mask": 42
+      },
+      "upstream_mask_rejected_actions": 0
+    }
+  },
+  "fixture_sha256": "07a229964069f0df591eb7722cbe717dc8ba9713d7306548ccc3edb6606ec9f3",
+  "reference_dirty": false
+}

@@ -5,7 +5,8 @@
 #include "utils.h"
 
 namespace yokai {
-Observation::Observation(const State& state, int player)
+Observation::Observation(const State& state, int player,
+                         bool past_colors_revealed)
     : cards_count_(state.NumCards()),
       hints_count_(state.NumHints()),
       colors_count_(state.NumColors()),
@@ -20,8 +21,7 @@ Observation::Observation(const State& state, int player)
   CHECK(state.IsPlayer(player));
   const bool active = player == current_player_;
   const auto visible =
-      active ? state.opened_ |
-                   (state.past_colors_revealed_ ? state.seen_[player] : 0)
+      active ? state.opened_ | (past_colors_revealed ? state.seen_[player] : 0)
              : 0;
   for (int i = 0; i < cards_count_; ++i) {
     auto& card = cards_[i];
@@ -30,7 +30,7 @@ Observation::Observation(const State& state, int player)
     }
     card.cell = state.positions_[i];
     card.locked = (state.locked_ & (1u << i)) != 0;
-    if (state.past_colors_revealed_) {
+    if (past_colors_revealed) {
       for (int other = 0; other < state.NumPlayers(); ++other) {
         if (other != player && (state.seen_[other] & (1u << i))) {
           ++card.previously_seen_by_others;

@@ -128,7 +128,12 @@ C++ 代码使用 Google C++ Style。仓库内的 `.clang-format` 配置可供编
 参照 HLE 的职责划分，`State` 只维护完整牌局和规则；
 `Observation(state, player)` 创建独立的玩家视角快照，隐藏不可见牌色和未翻开的提示。
 快照包含公开位置、邻接关系、锁定状态、最近动作和该玩家的合法动作，源状态推进或重置后仍然有效。
-历史牌色的可见性保持原有 `past_colors_revealed` 语义。
+历史牌色选项属于观测配置，不存储在 `State` 中。
+C++ 可用 `Observation(state, player, true)` 保留当前玩家曾看过的颜色；
+Python 对应 `state.observe(player, past_colors_revealed=True)`。
+`Env(past_colors_revealed=True)` 会将该选项用于每次生成观测。
+`State` 构造函数只接收牌局规格、人数和种子；查看历史仍保存在状态中，
+用于首次查看奖励及不同玩家视角的生成。
 
 `ObservationEncoder` 提供 `Fields`、`Size`、`Encode`、`Write` 和 `WriteField`。
 每种完整观测格式由独立类实现：`GraphEncoder`、`GlobalGraphEncoder`、
@@ -156,6 +161,15 @@ Python 使用 `state.observe(player)` 获取独立快照，再用 `encoder.encod
 动作掩码通过 `snapshot.action_mask` 获取，状态字段通过 `state.current_player`、
 `state.substep`、`state.done` 等属性读取。
 
+## 规则规格与回归验证
+
+[规则规格](docs/rules.md) 定义回合、动作合法性、终局、奖励和信息可见性的预期行为，
+并记录与原始 JAX 实现的差异及验证范围。
+`tests/fixtures/rules.json` 保存显式发牌和固定动作轨迹，
+`tests/test_rules.py` 使用独立的坐标/BFS 模型逐步校验 C++ 的合法动作、奖励、
+状态推进、邻接关系和玩家可见信息。测试自动加入 CTest，不需要 JAX。
+固定轨迹与独立模型通过，不代表已证明与未经修改的 JAX 完全等价。
+
 ## 与参考实现的关系
 
 动作编号与 JAX 一致。每轮依次查看一张牌、再查看一张牌、移动一张牌、翻开或放置一张提示。每轮开始时也可宣告结束。一张提示放到任何未锁定的牌上时会锁定该牌，提示正确性由奖励反映。用显式发牌可跨实现复现确定性的子步；C++ 的发牌随机数生成器与 JAX 不同。
@@ -165,3 +179,13 @@ C++ 通过四邻接连通分量检查走法和色组。原 JAX 实现用 `uint8`
 规则参考 [The Yokai Learning Environment](https://git.cai.simtech.uni-stuttgart.de/public-projects/Yokai_env)，该参考实现使用 Apache 2.0 许可证。
 
 构建后，可在装有参考环境依赖的 Python 中运行 `python tests/compare_jax.py <参考仓库路径>`。脚本报告 JAX 原始 `uint8` 连通计算产生的动作掩码差异，并对照使用浮点路径计数的 JAX 版本验证同牌局的观测、动作掩码和奖励。
+
+固定轨迹的上游对照可运行：
+
+```sh
+python tests/compare_jax_fixtures.py build/reference-yokai --output build/jax-fixtures.json
+```
+
+该脚本分别运行未修改的上游与仅修正连通性的版本，包含五种编码、两种记忆配置、
+全部固定轨迹和终局掩码。原版掩码拒绝的动作会明确计数，后续重放仅用于诊断。
+已完成的实验记录见 [JAX 对照结果](docs/jax-comparison.md)。

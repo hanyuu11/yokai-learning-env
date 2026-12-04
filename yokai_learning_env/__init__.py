@@ -47,9 +47,10 @@ class Env:
     def __init__(self, variant=9, players=2, seed=0, *, observation="graph",
                  past_colors_revealed=False, encode_actions=False):
         self.encoder = make_encoder(observation)
-        self.state = State(variant, players, seed, past_colors_revealed)
+        self.state = State(variant, players, seed)
+        self.past_colors_revealed = past_colors_revealed
         self.action_encoder = ActionEncoder() if encode_actions else None
-        snapshot = self.state.observe()
+        snapshot = self.state.observe(past_colors_revealed=self.past_colors_revealed)
         self.observation_shapes = {
             field.name: tuple(field.shape) for field in self.encoder.fields(snapshot)
         }
@@ -60,7 +61,9 @@ class Env:
             })
 
     def observe(self, player=None):
-        snapshot = self.state.observe(player)
+        snapshot = self.state.observe(
+            player, past_colors_revealed=self.past_colors_revealed
+        )
         observation = self.encoder.encode(snapshot)
         observation["action_mask"] = snapshot.action_mask
         observation["player"] = snapshot.player

@@ -7,7 +7,7 @@ import subprocess
 import sys
 from time import perf_counter
 
-from compare_jax import make_corrected_reference
+from compare_jax import make_corrected_reference, load_reference
 
 
 def measure(episodes, steps, batch, rollout):
@@ -108,7 +108,7 @@ def main():
 
     import jax
     import numpy as np
-    from jaxmarl.environments.yokai.yokai_grid import YokaiGrid9, YokaiGrid16
+    YokaiGrid9, YokaiGrid16 = load_reference(args.reference)
     from yokai_learning_env import State, GraphEncoder
 
     jax.config.update("jax_platforms", "cpu")

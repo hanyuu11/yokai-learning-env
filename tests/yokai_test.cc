@@ -268,6 +268,40 @@ void TestEncoderFields() {
   }
 }
 
+void TestObservationOptions() {
+  State state;
+  const yokai::Deal deal{{0, 0, 0, 1, 1, 1, 2, 2, 2}, {1, 3, 5, 6}};
+  Require(state.Reset(deal), "history test deal valid");
+  for (int turn = 0; turn < 2; ++turn) {
+    Apply(state, 1);
+    Apply(state, 2);
+    Apply(state, state.LegalActions(state.CurrentPlayer()).front());
+    Apply(state, state.EncodeAction({ActionType::kRevealHint, turn}));
+  }
+  const yokai::Observation ordinary(state, 0);
+  const yokai::Observation remembered(state, 0, true);
+  const yokai::Observation inactive(state, 1, true);
+  Require(ordinary.Cards()[0].color == -1 && remembered.Cards()[0].color == 0,
+          "same state supports views with and without remembered colors");
+  Require(inactive.Cards()[0].color == -1,
+          "inactive player still cannot see remembered colors");
+  Require(ordinary.Cards()[0].previously_seen_by_others == 0 &&
+              remembered.Cards()[0].previously_seen_by_others == 1,
+          "view option controls public history features");
+  Require(ordinary.NumLegalActions() == remembered.NumLegalActions() &&
+              std::equal(ordinary.LegalActions(),
+                         ordinary.LegalActions() + ordinary.NumLegalActions(),
+                         remembered.LegalActions()),
+          "view option must not affect game legality");
+  const auto repeated = Apply(state, 1);
+  Require(repeated.dense_reward == 0,
+          "state retains peek history for rewards without observation options");
+  state.Reset(0);
+  Require(yokai::Observation(state, 0, true).Cards()[0].color == -1 &&
+              remembered.Cards()[0].color == 0,
+          "reset clears history without changing existing snapshots");
+}
+
 void TestRollouts() {
   std::array<int, yokai::kMaxActions> ids;
   std::array<std::uint8_t, yokai::kMaxActions> mask;
@@ -317,5 +351,6 @@ int main() {
   TestFixedDeal();
   TestObservationSnapshot();
   TestEncoderFields();
+  TestObservationOptions();
   TestRollouts();
 }

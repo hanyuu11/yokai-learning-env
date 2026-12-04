@@ -76,9 +76,7 @@ int HintsOfRank(int colors, int players, int rank) {
 
 }  // namespace
 
-State::State(Variant variant, int players, std::uint64_t seed,
-             bool past_colors_revealed)
-    : past_colors_revealed_(past_colors_revealed) {
+State::State(Variant variant, int players, std::uint64_t seed) {
   CHECK(variant == Variant::kGrid9 || variant == Variant::kGrid16);
   CHECK(players >= 2 && players <= kMaxPlayers);
   side_ = variant == Variant::kGrid9 ? 3 : 4;

@@ -68,15 +68,14 @@ PYBIND11_MODULE(_yokai, m) {
       .def_readonly("clusters_at_end", &StepResult::clusters_at_end);
   py::class_<State>(m, "State")
       .def(
-          py::init([](int variant, int players, std::uint64_t seed, bool past) {
+          py::init([](int variant, int players, std::uint64_t seed) {
             if ((variant != 9 && variant != 16) || players < 2 || players > 4) {
               throw py::value_error(
                   "variant must be 9 or 16 and players must be 2 to 4");
             }
-            return State(static_cast<Variant>(variant), players, seed, past);
+            return State(static_cast<Variant>(variant), players, seed);
           }),
-          py::arg("variant") = 9, py::arg("players") = 2, py::arg("seed") = 0,
-          py::arg("past_colors_revealed") = false)
+          py::arg("variant") = 9, py::arg("players") = 2, py::arg("seed") = 0)
       .def("reset", py::overload_cast<std::uint64_t>(&State::Reset),
            py::arg("seed") = 0)
       .def(
@@ -142,13 +141,14 @@ PYBIND11_MODULE(_yokai, m) {
            })
       .def(
           "observe",
-          [](const State& s, py::object player) {
+          [](const State& s, py::object player, bool past) {
             const int p =
                 player.is_none() ? s.CurrentPlayer() : player.cast<int>();
             CheckPlayer(s, p);
-            return Observation(s, p);
+            return Observation(s, p, past);
           },
-          py::arg("player") = py::none())
+          py::arg("player") = py::none(), py::kw_only(),
+          py::arg("past_colors_revealed") = false)
       .def_property_readonly("num_cards", &State::NumCards)
       .def_property_readonly("num_colors", &State::NumColors)
       .def_property_readonly("num_hints", &State::NumHints)
@@ -171,10 +171,12 @@ PYBIND11_MODULE(_yokai, m) {
       .def_readonly("colors", &ObservedHint::colors)
       .def_readonly("target", &ObservedHint::target);
   py::class_<Observation>(m, "Observation")
-      .def(py::init([](const State& s, int p) {
-        CheckPlayer(s, p);
-        return Observation(s, p);
-      }))
+      .def(py::init([](const State& s, int p, bool past) {
+             CheckPlayer(s, p);
+             return Observation(s, p, past);
+           }),
+           py::arg("state"), py::arg("player"),
+           py::arg("past_colors_revealed") = false)
       .def_property_readonly("player", &Observation::Player)
       .def_property_readonly("current_player", &Observation::CurrentPlayer)
       .def_property_readonly("substep", &Observation::Substep)

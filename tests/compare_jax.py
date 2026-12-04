@@ -6,6 +6,25 @@ from pathlib import Path
 import sys
 
 
+def load_reference(path):
+    """Load only upstream Yokai; skip registries importing unrelated simulators.
+
+    Package shells alter import routing only. The original Yokai, constants,
+    spaces and MultiAgentEnv source files are imported without modifications.
+    """
+    import importlib
+    import types
+    root = Path(path).resolve()
+    for name, folder in (("jaxmarl", root / "jaxmarl"),
+                         ("jaxmarl.environments", root / "jaxmarl/environments"),
+                         ("jaxmarl.environments.yokai", root / "jaxmarl/environments/yokai")):
+        package = types.ModuleType(name)
+        package.__path__ = [str(folder)]
+        sys.modules[name] = package
+    module = importlib.import_module("jaxmarl.environments.yokai.yokai_grid")
+    return module.YokaiGrid9, module.YokaiGrid16
+
+
 def make_corrected_reference(reference_type, **kwargs):
     import jax
     import jax.numpy as jnp
@@ -34,7 +53,7 @@ def main():
     import jax
     import jax.numpy as jnp
     import numpy as np
-    from jaxmarl.environments.yokai.yokai_grid import YokaiGrid9, YokaiGrid16
+    YokaiGrid9, YokaiGrid16 = load_reference(args.reference)
     from yokai_learning_env import State, make_encoder, ActionEncoder
 
     key = jax.random.PRNGKey(42)
@@ -49,7 +68,7 @@ def main():
         print(f"{variant} cards: {differences} initial move mask differences from uint8 matrix powers")
 
         observations, state = ref.reset(key)
-        native = State(variant, 3, past_colors_revealed=True)
+        native = State(variant, 3)
         hints = np.asarray(state.hints) @ (1 << np.arange(ref.num_colors))
         native.reset_deal(np.asarray(state.colors), hints)
         rng = np.random.default_rng(variant)
@@ -67,7 +86,7 @@ def main():
                 *((kind, env.get_obs(state)) for kind, env in observation_envs.items()),
             ]:
                 for player, name in enumerate(ref.agents):
-                    actual_obs = make_encoder(kind).encode(native.observe(player))
+                    actual_obs = make_encoder(kind).encode(native.observe(player, past_colors_revealed=True))
                     for field, expected in reference_obs[name].items():
                         actual = np.asarray(actual_obs[field])
                         np.testing.assert_array_equal(
@@ -81,7 +100,7 @@ def main():
 
             masks = ref.get_legal_moves(state)
             for player, name in enumerate(ref.agents):
-                np.testing.assert_array_equal(native.observe(player).action_mask, masks[name])
+                np.testing.assert_array_equal(native.observe(player, past_colors_revealed=True).action_mask, masks[name])
             legal = native.legal_actions()
             # Keep cards away from edges here so this comparison isolates the
             # transition and connectivity rules from JAX's scatter indexing.

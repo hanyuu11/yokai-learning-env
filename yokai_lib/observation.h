@@ -20,7 +20,9 @@ struct ObservedHint {
 // Owning player-view snapshot; remains valid after the source state changes.
 class Observation {
  public:
-  Observation(const State& state, int player);
+  // Visibility is a view option, independent of game state and rewards.
+  Observation(const State& state, int player,
+              bool past_colors_revealed = false);
   int NumCards() const { return cards_count_; }
   int NumHints() const { return hints_count_; }
   int NumColors() const { return colors_count_; }

@@ -31,6 +31,25 @@ class YokaiTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             Env(observation='unknown')
 
+    def test_observation_options(self):
+        env = Env(past_colors_revealed=True)
+        env.state.reset_deal([0]*3 + [1]*3 + [2]*3, [1, 3, 5, 6])
+        state = env.state
+        for turn in range(2):
+            state.apply_action(1)
+            state.apply_action(2)
+            state.apply_action(state.legal_actions()[0])
+            state.apply_action(state.encode_action(Action(ActionType.REVEAL_HINT, turn)))
+        self.assertEqual(state.observe().cards[0].color, -1)
+        remembered = state.observe(past_colors_revealed=True)
+        self.assertEqual(remembered.cards[0].color, 0)
+        self.assertEqual(state.observe(1, past_colors_revealed=True).cards[0].color, -1)
+        self.assertEqual(env.observe()['node_features'][0, 0], 1)
+        self.assertEqual(state.apply_action(1).dense_reward, 0)
+        env.reset()
+        self.assertEqual(env.state.observe(past_colors_revealed=True).cards[0].color, -1)
+        self.assertEqual(remembered.cards[0].color, 0)
+
     def test_episode(self):
         rng = random.Random(42)
         for variant in (9, 16):
