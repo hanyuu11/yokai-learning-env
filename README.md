@@ -4,7 +4,7 @@
 
 ## 构建与验证
 
-需要 C++17 编译器、CMake 3.12+ 和 Ninja。Windows 上请从 Visual Studio 的 x64 开发者命令行运行。Python 3.8+ 接口通过标准库 `ctypes` 载入动态库。
+需要 C++17 编译器、CMake 3.18+ 和 Ninja。Windows 上请从 Visual Studio 的 x64 开发者命令行运行。Python 3.8+ 接口使用 pybind11，编码输出需要 NumPy。
 
 ```sh
 cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TRY_COMPILE_CONFIGURATION=Release
@@ -12,7 +12,7 @@ cmake --build build-release
 ctest --test-dir build-release --output-on-failure
 ```
 
-运行 `build-release/yokai_rollout`（Windows 上为 `yokai_rollout.exe`）测量单线程 C++ 随机 rollout 吞吐量。基准包含发牌、稀疏合法动作生成和状态更新。若只使用 C++，配置时可加 `-DYOKAI_BUILD_PYTHON=OFF`。CMake 子项目可链接 `yokai::env`。
+运行 `build-release/yokai_rollout`（Windows 上为 `yokai_rollout.exe`）测量单线程 C++ 随机 rollout 吞吐量。基准包含发牌、稀疏合法动作生成和状态更新。若只使用 C++，配置时可加 `-DYOKAI_BUILD_PYTHON=OFF`。CMake 子项目可链接 `yokai::env`。C++ 头文件和实现统一存放于 `yokai_lib/`，链接目标会自动提供该目录的头文件搜索路径。
 
 ### 与 Python/JAX 比较吞吐量
 
@@ -22,11 +22,62 @@ ctest --test-dir build-release --output-on-failure
 python tests/benchmark_jax.py <参考仓库路径> build-release/yokai_rollout
 ```
 
-三条路径在 CPU 上重放相同的 3 人牌局和动作序列。每步执行状态推进，并为所有玩家生成 `graph` 观测和合法动作掩码。计时采用三轮中位数，发牌与动作选择在计时前完成。C++ 复用输出缓冲区，Python `ctypes` 走正常的对象返回接口。JAX 使用修正后的连通性计算，合并 JIT 编译并在每步等待输出就绪，首次执行耗时单独列出。JAX 批处理吞吐量按批内环境步数合计，默认批量为 8，可通过 `--batch-size` 调整。
+三条路径在 CPU 上重放相同的 3 人牌局和动作序列。每步执行状态推进，并为所有玩家生成 `graph` 观测和合法动作掩码。计时采用三轮中位数，发牌与动作选择在计时前完成。C++ 复用输出缓冲区，Python pybind11 走正常的对象返回接口。JAX 使用修正后的连通性计算，合并 JIT 编译并在每步等待输出就绪，首次执行耗时单独列出。JAX 批处理吞吐量按批内环境步数合计，默认批量为 8，可通过 `--batch-size` 调整。
+
+## pybind11 原生绑定
+
+构建 `_yokai` 需要 Python 开发文件与 pybind11 >= 2.13；编码输出为 NumPy 数组，
+运行编码及绑定测试时需要 NumPy。Python 包和 `Env` 均使用此扩展。
+
+独立构建时默认启用 pybind11 扩展、测试与示例。依赖选择顺序为：
+父项目提供的 `pybind11::module` → `find_package(pybind11 CONFIG)` →
+`third_party/pybind11` submodule（固定 v3.0.1）。父项目提供的版本同样必须满足最低版本，
+绑定源码会在编译时检查。可设 `YOKAI_USE_BUNDLED_PYBIND11=OFF` 禁止备用路径。
+
+```sh
+git submodule update --init third_party/pybind11
+cmake -S . -B build-pybind -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-pybind
+ctest --test-dir build-pybind --output-on-failure
+```
+
+若使用特定 Python，传入 `-DPython_EXECUTABLE=<python路径>`；
+若使用已安装的 pybind11，传入 `-Dpybind11_DIR=<cmake配置目录>`。
+单配置构建时将 `build-pybind` 加入 `PYTHONPATH`，多配置构建时使用其 `Release` 等子目录。
+也可使用 `cmake --install build-pybind --prefix <安装目录>`，
+扩展和 Python 包安装到 `<安装目录>/yokai_learning_env`，将 `<安装目录>` 加入 `PYTHONPATH` 即可导入。
+
+```python
+import yokai_learning_env as y
+
+state = y.State(variant=9, players=2, seed=42)
+obs = state.observe()
+encoder = y.GraphEncoder()
+tensors = encoder.encode(obs)  # dict[str, numpy.ndarray], 带实际张量形状
+print(tensors["node_features"].shape, obs.action_mask.shape)
+result = state.apply_action(state.legal_actions()[0])
+```
+
+绑定支持 `State.clone()`、显式发牌、动作编解码、独立 `Observation` 快照及六种 encoder。
+返回的 NumPy 数组独立持有内存，源状态或快照销毁后仍然有效。
+
+作为 CMake 子项目引入时，Python 绑定、测试与示例默认关闭。
+C++ 核心只需链接 `yokai::env`，不依赖 Python 或 pybind11。
+父项目需要自带绑定时，可在引入前启用 `YOKAI_BUILD_PYTHON`：
+
+```cmake
+find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
+find_package(pybind11 2.13 CONFIG REQUIRED) # 或父项目自己的 add_subdirectory
+set(YOKAI_BUILD_PYTHON ON CACHE BOOL "Build Yokai bindings")
+add_subdirectory(yokai-learning-env)
+```
+
+其他开关为 `YOKAI_BUILD_TESTS` 和 `YOKAI_BUILD_EXAMPLES`。
+父项目可关闭自带绑定，直接用自己的 pybind11 绑定 `yokai::env`。
 
 ## Python 训练
 
-从仓库根目录运行。使用其他构建目录时，将环境变量 `YOKAI_NATIVE_LIBRARY` 指向生成的动态库。
+从仓库根目录运行，并将构建目录加入 `PYTHONPATH`（多配置生成器使用其 `Release` 等子目录）。例如 PowerShell 中设置 `$env:PYTHONPATH="$PWD/build-pybind"`。
 
 ```python
 import random
@@ -43,7 +94,7 @@ print(reward, info.success, info.clusters_at_end)
 
 - `reset` 和 `step` 返回当前行动玩家的观测，其他玩家的视角可通过 `env.observe(player)` 取得。每个 episode 显式调用 `reset(seed)`。
 - `obs["action_mask"]` 是定长 `uint8` 缓冲区。非行动玩家的合法动作是编号为 0 的跳过动作。终局掩码为空，即全零。向 `step` 传入非法动作会抛出 `ValueError`，状态保持原样。
-- 支持 `graph`、`graph_global`、`graph_featurised`、`linear` 和 `image`。特征按行优先存放在 `int16` 缓冲区中。若使用 NumPy，可通过 `np.ctypeslib.as_array(obs["node_features"]).reshape(env.observation_shapes["node_features"])` 创建零拷贝视图。
+- 支持 `graph`、`graph_global`、`graph_featurised`、`linear` 和 `image`。特征直接返回带实际张量形状的、行优先的 `numpy.ndarray`，数据类型为 `int16`。
 - `reward` 是共享的稀疏奖励。 `info.dense_reward` 属于 `info.actor`，包括首次查看、连通色组变化和提示正确性。 `info.success` 反映色组是否全部连通，可能在终局前变为真。训练策略输入可只使用观测和动作掩码。
 
 ## C++ 规划
@@ -54,7 +105,7 @@ print(reward, info.success, info.clusters_at_end)
 
 ```cpp
 #include <array>
-#include "yokai/yokai.h"
+#include "yokai.h"
 
 void Expand(const yokai::State& state) {
   std::array<int, yokai::kMaxActions> actions;
@@ -71,6 +122,39 @@ void Expand(const yokai::State& state) {
 `State` 使用定长存储，可按值复制。状态推进、缓冲区版的合法动作枚举和观测编码使用栈上或调用方提供的缓冲区。 `Reset(seed)` 适合可复现的 C++ 实验，`Reset(deal)` 可导入指定牌局并返回是否成功。 `ApplyAction` 用 `std::optional<StepResult>` 报告非法动作。Python 的对应接口是 `State.clone()` 和 `State.reset_deal(colors, hints)`。复制包含原牌局的隐藏信息，适用于给定牌局的搜索。部分可观测规划可为每个模拟传入与其信念一致的发牌样本。
 
 C++ 代码使用 Google C++ Style。仓库内的 `.clang-format` 配置可供编辑器和命令行格式化工具共用。
+
+## Observation 与 Encoder
+
+参照 HLE 的职责划分，`State` 只维护完整牌局和规则；
+`Observation(state, player)` 创建独立的玩家视角快照，隐藏不可见牌色和未翻开的提示。
+快照包含公开位置、邻接关系、锁定状态、最近动作和该玩家的合法动作，源状态推进或重置后仍然有效。
+历史牌色的可见性保持原有 `past_colors_revealed` 语义。
+
+`ObservationEncoder` 提供 `Fields`、`Size`、`Encode`、`Write` 和 `WriteField`。
+每种完整观测格式由独立类实现：`GraphEncoder`、`GlobalGraphEncoder`、
+`FeaturisedGraphEncoder`、`LinearEncoder`、`ImageEncoder` 和 `ActionEncoder`。
+每个类管理自己的字段和编码逻辑；公共节点特征、图邻接和位置写入在内部复用。
+`Fields(obs)` 返回各字段的名称与张量形状。`Encode` / `Write` 按该顺序拼接全部字段，
+每个字段采用行优先 `int16` 存储；`WriteField` 可单独写入指定字段。
+输出缓冲区需容纳 `Size(obs)` 或指定字段的 `TensorSpec::Size()` 个元素。
+未知字段名会抛出 `std::invalid_argument`。encoder 只接收 `Observation`。
+
+```cpp
+#include "observation_encoder.h"
+
+yokai::Observation obs(state, state.CurrentPlayer());
+yokai::GraphEncoder encoder;
+auto fields = encoder.Fields(obs);  // node_features、adjacency_matrix、positions
+auto encoded = encoder.Encode(obs);
+// 高频调用可复用缓冲区：encoder.Write(obs, buffer.data());
+```
+
+C++ 调用方需将旧的 `State::ObservationSize` / `WriteObservation` 迁移到 encoder。
+最近动作编码使用独立的 `ActionEncoder`。
+Python 使用 `state.observe(player)` 获取独立快照，再用 `encoder.encode(snapshot)` 编码。
+`Env` 封装这一流程；`State` 直接导出 C++ 类型，不承担编码职责。
+动作掩码通过 `snapshot.action_mask` 获取，状态字段通过 `state.current_player`、
+`state.substep`、`state.done` 等属性读取。
 
 ## 与参考实现的关系
 

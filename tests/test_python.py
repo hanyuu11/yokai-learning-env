@@ -1,62 +1,61 @@
 import copy
-from math import prod
 import random
 import unittest
 
-from yokai_learning_env import Action, ActionType, Env, State
+import numpy as np
+from yokai_learning_env import Action, ActionType, Env, State, make_encoder
 
 
 class YokaiTest(unittest.TestCase):
-    def test_text_render(self):
+    def test_native_exports(self):
+        self.assertTrue(State.__module__.endswith('_yokai'))
+        self.assertFalse(hasattr(State(), '_handle'))
         for variant in (9, 16):
             state = State(variant)
-            text = str(state)
-            self.assertEqual(text, state.to_string())
-            self.assertTrue(text.startswith(f"Yokai {variant} | step 0"))
-            self.assertEqual(text.count("] hidden"), state.num_hints)
+            self.assertTrue(str(state).startswith(f'Yokai {variant} | step 0'))
+            self.assertEqual(str(state).count('] hidden'), state.num_hints)
 
     def test_observations(self):
         state = State()
         state.reset_deal([0, 0, 0, 1, 1, 1, 2, 2, 2], [1, 3, 5, 6])
         state.apply_action(state.encode_action(Action(ActionType.OBSERVE, 0)))
-        self.assertEqual(state.observation(0)["node_features"][0], 1)
-        self.assertEqual(state.observation(1)["node_features"][0], 0)
-        self.assertEqual(state.action_observation()[4], 1)
-        for kind in ("graph", "graph_global", "graph_featurised", "image", "linear"):
-            shapes = state.observation_shapes(kind)
-            obs = state.observation(kind=kind)
-            self.assertEqual(set(obs), set(shapes))
-            for key in obs:
-                self.assertEqual(len(obs[key]), prod(shapes[key]))
+        encoder = make_encoder()
+        self.assertEqual(encoder.encode(state.observe(0))['node_features'][0, 0], 1)
+        self.assertEqual(encoder.encode(state.observe(1))['node_features'][0, 0], 0)
+        for kind in ('graph', 'graph_global', 'graph_featurised', 'image', 'linear'):
+            env = Env(observation=kind, encode_actions=True)
+            obs = env.reset()
+            for key, shape in env.observation_shapes.items():
+                self.assertEqual(obs[key].shape, shape)
+                self.assertEqual(obs[key].dtype, np.int16)
+        with self.assertRaises(ValueError):
+            Env(observation='unknown')
 
-    def test_native_state_and_episode(self):
+    def test_episode(self):
         rng = random.Random(42)
         for variant in (9, 16):
-            env = Env(variant, 3, observation="image", encode_actions=True)
+            env = Env(variant, 3, observation='image', encode_actions=True)
             obs = env.reset(123)
-            original = env.state.status
+            original = str(env.state)
             with self.assertRaises(ValueError):
                 env.step(0)
-            self.assertEqual(env.state.status, original)
+            self.assertEqual(str(env.state), original)
             branch = copy.deepcopy(env.state)
             branch.apply_action(branch.num_actions - 1)
-            self.assertTrue(branch.status.done)
-            self.assertEqual(env.state.status, original)
+            self.assertTrue(branch.done)
+            self.assertEqual(str(env.state), original)
             done, steps = False, 0
-            mask_buffer = bytearray(env.state.num_actions)
             while not done:
                 legal = env.state.legal_actions()
-                self.assertIs(env.state.legal_mask(out=mask_buffer), mask_buffer)
-                self.assertEqual([i for i, flag in enumerate(mask_buffer) if flag], legal)
-                self.assertEqual(list(obs["action_mask"]), list(mask_buffer))
+                self.assertEqual(np.flatnonzero(obs['action_mask']).tolist(), legal)
                 action = rng.choice([a for a in legal if a != env.state.num_actions - 1])
                 obs, reward, done, info = env.step(action)
                 self.assertEqual(info.reward, reward)
                 self.assertEqual(info.done, done)
                 steps += 1
             self.assertEqual(steps, 8 * env.state.num_hints)
-            self.assertFalse(any(obs["action_mask"]))
+            self.assertFalse(obs['action_mask'].any())
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()

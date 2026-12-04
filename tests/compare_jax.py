@@ -35,7 +35,7 @@ def main():
     import jax.numpy as jnp
     import numpy as np
     from jaxmarl.environments.yokai.yokai_grid import YokaiGrid9, YokaiGrid16
-    from yokai_learning_env import State
+    from yokai_learning_env import State, make_encoder, ActionEncoder
 
     key = jax.random.PRNGKey(42)
     for variant, reference_type in [(9, YokaiGrid9), (16, YokaiGrid16)]:
@@ -59,7 +59,7 @@ def main():
         }
         checked = 0
         while True:
-            status = native.status
+            status = native
             assert status.current_player == int(jnp.argmax(state.cur_player_idx))
             assert status.substep == int(state.substep)
             for kind, reference_obs in [
@@ -67,21 +67,21 @@ def main():
                 *((kind, env.get_obs(state)) for kind, env in observation_envs.items()),
             ]:
                 for player, name in enumerate(ref.agents):
-                    actual_obs = native.observation(player, kind)
+                    actual_obs = make_encoder(kind).encode(native.observe(player))
                     for field, expected in reference_obs[name].items():
-                        actual = np.ctypeslib.as_array(actual_obs[field])
+                        actual = np.asarray(actual_obs[field])
                         np.testing.assert_array_equal(
                             actual.reshape(expected.shape), expected,
                             err_msg=f"{variant} cards, step {status.steps}, {kind}.{field}",
                         )
             expected_action = ref.get_action_obs(state, state.current_active_action)
-            np.testing.assert_array_equal(native.action_observation(), expected_action)
+            np.testing.assert_array_equal(ActionEncoder().encode(native.observe())["action_obs"], expected_action)
             if status.done:
                 break
 
             masks = ref.get_legal_moves(state)
             for player, name in enumerate(ref.agents):
-                np.testing.assert_array_equal(native.legal_mask(player), masks[name])
+                np.testing.assert_array_equal(native.observe(player).action_mask, masks[name])
             legal = native.legal_actions()
             # Keep cards away from edges here so this comparison isolates the
             # transition and connectivity rules from JAX's scatter indexing.

@@ -1,5 +1,5 @@
-#ifndef SRC_UTILS_H_
-#define SRC_UTILS_H_
+#ifndef YOKAI_LIB_UTILS_H_
+#define YOKAI_LIB_UTILS_H_
 
 #include <cstdlib>
 #include <iostream>
@@ -37,4 +37,4 @@
 
 void FatalError(const std::string& message);
 
-#endif /* SRC_UTILS_H_ */
+#endif /* YOKAI_LIB_UTILS_H_ */

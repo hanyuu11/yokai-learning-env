@@ -1,5 +1,5 @@
-#ifndef INCLUDE_YOKAI_YOKAI_H_
-#define INCLUDE_YOKAI_YOKAI_H_
+#ifndef YOKAI_LIB_YOKAI_H_
+#define YOKAI_LIB_YOKAI_H_
 
 #include <array>
 #include <cstdint>
@@ -23,15 +23,6 @@ enum class ActionType {
   kPlaceHint,
   kEnd,
   kInvalid
-};
-enum class Encoding {
-  kGraphFeatures,
-  kGraphAdjacency,
-  kLinear,
-  kImage,
-  kPositions,
-  kGlobalFeatures,
-  kGlobalAdjacency
 };
 
 struct Action {
@@ -91,14 +82,8 @@ class State {
   // Returns std::nullopt for an illegal action and leaves this state unchanged.
   [[nodiscard]] std::optional<StepResult> ApplyAction(int id);
 
-  // Player-specific JAX observation encodings. The caller supplies
-  // ObservationSize(kind) signed entries. Linear entries are in [0, 255].
-  int ObservationSize(Encoding kind) const;
-  void WriteObservation(int player, Encoding kind, std::int16_t* out) const;
-  int ActionObservationSize() const { return 7 + NumCards() + NumHints(); }
-  void WriteActionObservation(std::int16_t* out) const;
-
  private:
+  friend class Observation;
   using Bits = std::uint16_t;
   int Cells() const { return grid_ * grid_; }
   int MoveStart() const { return 1 + NumCards(); }
@@ -112,7 +97,6 @@ class State {
   Bits Component(Bits start, Bits allowed) const;
   bool CanMove(int card, int cell) const;
   int CountClusters() const;
-  void BuildFeatures(int player, std::int16_t* out) const;
 
   Deal deal_;
   std::array<std::uint8_t, kMaxCards> positions_{};
@@ -140,4 +124,4 @@ class State {
 
 }  // namespace yokai
 
-#endif  // INCLUDE_YOKAI_YOKAI_H_
+#endif  // YOKAI_LIB_YOKAI_H_

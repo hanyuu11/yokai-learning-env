@@ -7,7 +7,8 @@
 #include <string_view>
 #include <vector>
 
-#include "yokai/yokai.h"
+#include "observation_encoder.h"
+#include "yokai.h"
 
 namespace {
 
@@ -43,13 +44,9 @@ int Replay() {
       return 1;
     }
   }
-  using yokai::Encoding;
-  constexpr std::array<Encoding, 3> kGraphFields{Encoding::kGraphFeatures,
-                                                 Encoding::kGraphAdjacency,
-                                                 Encoding::kPositions};
-  // The adjacency matrix is the largest of the graph fields for both variants.
+  const yokai::GraphEncoder encoder;
   std::vector<std::int16_t> observation(
-      initial.ObservationSize(Encoding::kGraphAdjacency));
+      encoder.Size(yokai::Observation(initial, 0)));
   std::array<std::uint8_t, yokai::kMaxActions> mask;
   const auto start = std::chrono::steady_clock::now();
   for (int episode = 0; episode < episodes; ++episode) {
@@ -59,10 +56,9 @@ int Replay() {
         return 1;
       }
       for (int player = 0; player < players; ++player) {
-        for (Encoding field : kGraphFields) {
-          state.WriteObservation(player, field, observation.data());
-        }
-        state.LegalMask(player, mask.data());
+        const yokai::Observation obs(state, player);
+        encoder.Write(obs, observation.data());
+        obs.WriteLegalMask(mask.data());
       }
     }
     if (!state.IsTerminal()) {

@@ -1,4 +1,4 @@
-"""Measure native, ctypes and JAX graph rollouts on the same fixed deal."""
+"""Measure native, pybind11 and JAX graph rollouts on the same fixed deal."""
 
 import argparse
 from pathlib import Path
@@ -38,7 +38,7 @@ def trajectory(initial, rng):
     actions = []
     actors = []
     state = initial.clone()
-    while not state.status.done:
+    while not state.done:
         candidates = []
         for action_id in state.legal_actions():
             action = state.decode_action(action_id)
@@ -109,7 +109,7 @@ def main():
     import jax
     import numpy as np
     from jaxmarl.environments.yokai.yokai_grid import YokaiGrid9, YokaiGrid16
-    from yokai_learning_env import State
+    from yokai_learning_env import State, GraphEncoder
 
     jax.config.update("jax_platforms", "cpu")
     print(f"JAX {jax.__version__}; {jax.devices()}", flush=True)
@@ -124,20 +124,23 @@ def main():
         initial.reset_deal(colors, hints)
         actions, actors = trajectory(initial, np.random.default_rng(variant))
 
+        encoder = GraphEncoder()
+
         def wrapper_rollout():
             state = initial.clone()
             for action in actions:
                 state.apply_action(action)
                 for player in range(players):
-                    state.observation(player)
-                    state.legal_mask(player)
+                    snapshot = state.observe(player)
+                    encoder.encode(snapshot)
+                    snapshot.action_mask
 
         print(f"{variant} cards; {len(actions)} actions per episode", flush=True)
         native = native_throughput(args.executable.resolve(), variant, players, colors, hints, actions)
         print(f"  C++ native: {native:,.0f} steps/s", flush=True)
         wrapper_rollout()
         wrapper = measure(500, len(actions), 1, wrapper_rollout)
-        print(f"  Python ctypes: {wrapper:,.0f} steps/s", flush=True)
+        print(f"  Python pybind11: {wrapper:,.0f} steps/s", flush=True)
         configurations = [(1, 10)]
         if args.batch_size > 1:
             configurations.append((args.batch_size, 2))
