@@ -26,7 +26,7 @@ option(YOKAI_USE_BUNDLED_PYBIND11 "Allow the bundled pybind11 fallback" ON)
 if(YOKAI_BUILD_PYTHON)
     find_package(Python 3.8 REQUIRED COMPONENTS Interpreter Development.Module)
     if(NOT TARGET pybind11::module)
-        find_package(pybind11 2.13 CONFIG QUIET)
+        find_package(pybind11 2.10 CONFIG QUIET)
     endif()
     if(NOT TARGET pybind11::module)
         if(NOT YOKAI_USE_BUNDLED_PYBIND11 OR
