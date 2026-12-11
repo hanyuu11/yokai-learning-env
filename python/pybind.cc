@@ -66,6 +66,8 @@ PYBIND11_MODULE(_yokai, m) {
       .def_readonly("done", &StepResult::done)
       .def_readonly("success", &StepResult::success)
       .def_readonly("clusters_at_end", &StepResult::clusters_at_end);
+  // Register the return type before State.observe signatures are generated.
+  auto observation = py::class_<Observation>(m, "Observation");
   py::class_<State>(m, "State")
       .def(
           py::init([](int variant, int players, std::uint64_t seed) {
@@ -170,7 +172,7 @@ PYBIND11_MODULE(_yokai, m) {
   py::class_<ObservedHint>(m, "ObservedHint")
       .def_readonly("colors", &ObservedHint::colors)
       .def_readonly("target", &ObservedHint::target);
-  py::class_<Observation>(m, "Observation")
+  observation
       .def(py::init([](const State& s, int p, bool past) {
              CheckPlayer(s, p);
              return Observation(s, p, past);

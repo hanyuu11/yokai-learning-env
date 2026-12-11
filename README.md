@@ -189,3 +189,20 @@ python tests/compare_jax_fixtures.py build/reference-yokai --output build/jax-fi
 该脚本分别运行未修改的上游与仅修正连通性的版本，包含五种编码、两种记忆配置、
 全部固定轨迹和终局掩码。原版掩码拒绝的动作会明确计数，后续重放仅用于诊断。
 已完成的实验记录见 [JAX 对照结果](docs/jax-comparison.md)。
+
+## IDE 类型提示
+
+`yokai_learning_env/_yokai.pyi` 描述原生绑定，`__init__.pyi` 描述包级导出及 `Env`。
+同时提供 `py.typed`，CMake 安装时会将类型文件一起安装。
+VS Code/Pylance 可通过 `from yokai_learning_env import State, Env` 获取补全与类型信息。
+编码数组标注包含 dtype；具体形状仍通过 encoder 的 `fields()` 查询。
+
+原生声明由 pybind11-stubgen 3.0.0 生成，并补充了编码字典和玩家参数的类型。
+重新生成可在构建完成后运行（输出为原始版本，需保留上述补充）：
+
+```sh
+python -m pybind11_stubgen _yokai -o build/generated-stubs --exit-code
+```
+
+需要先安装 `pybind11-stubgen` 并将扩展所在的 `build` 目录加入 `PYTHONPATH`。
+包级 `Env` 声明独立维护，生成工具不是普通构建的必需依赖。

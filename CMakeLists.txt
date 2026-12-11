@@ -39,7 +39,11 @@ if(YOKAI_BUILD_PYTHON)
     endif()
     pybind11_add_module(_yokai MODULE python/pybind.cc)
     target_link_libraries(_yokai PRIVATE yokai::env)
-    install(FILES yokai_learning_env/__init__.py DESTINATION yokai_learning_env)
+    install(FILES yokai_learning_env/__init__.py
+                  yokai_learning_env/__init__.pyi
+                  yokai_learning_env/_yokai.pyi
+                  yokai_learning_env/py.typed
+            DESTINATION yokai_learning_env)
     install(TARGETS _yokai LIBRARY DESTINATION yokai_learning_env
                            RUNTIME DESTINATION yokai_learning_env)
 endif()
