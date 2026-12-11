@@ -39,11 +39,34 @@ if(YOKAI_BUILD_PYTHON)
     endif()
     pybind11_add_module(_yokai MODULE python/pybind.cc)
     target_link_libraries(_yokai PRIVATE yokai::env)
-    install(FILES yokai_learning_env/__init__.py
-                  yokai_learning_env/__init__.pyi
-                  yokai_learning_env/_yokai.pyi
-                  yokai_learning_env/py.typed
-            DESTINATION yokai_learning_env)
+    # A complete importable package in the TOP-LEVEL build tree, including when
+    # Yokai is included via add_subdirectory(). Keep configurations separate.
+    set(YOKAI_PYTHON_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/python" CACHE PATH
+        "Root directory for the built Yokai Python package")
+    get_filename_component(_yokai_python_root "${YOKAI_PYTHON_OUTPUT_DIRECTORY}"
+        ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
+    if(CMAKE_CONFIGURATION_TYPES)
+        string(APPEND _yokai_python_root "/$<CONFIG>")
+    endif()
+    set(_yokai_package_dir "${_yokai_python_root}/yokai_learning_env")
+    set_target_properties(_yokai PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY "${_yokai_package_dir}"
+        RUNTIME_OUTPUT_DIRECTORY "${_yokai_package_dir}")
+
+    set(_yokai_package_files
+        "${CMAKE_CURRENT_SOURCE_DIR}/yokai_learning_env/__init__.py"
+        "${CMAKE_CURRENT_SOURCE_DIR}/yokai_learning_env/__init__.pyi"
+        "${CMAKE_CURRENT_SOURCE_DIR}/yokai_learning_env/_yokai.pyi"
+        "${CMAKE_CURRENT_SOURCE_DIR}/yokai_learning_env/py.typed")
+    # Run on every build so Python/stub edits are copied even without relinking.
+    add_custom_target(yokai_python_package
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_yokai_package_dir}"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            ${_yokai_package_files} "${_yokai_package_dir}"
+        COMMENT "Synchronizing Yokai Python package"
+        VERBATIM)
+    add_dependencies(_yokai yokai_python_package)
+    install(FILES ${_yokai_package_files} DESTINATION yokai_learning_env)
     install(TARGETS _yokai LIBRARY DESTINATION yokai_learning_env
                            RUNTIME DESTINATION yokai_learning_env)
 endif()
@@ -56,22 +79,22 @@ if(YOKAI_BUILD_TESTS)
     if(YOKAI_BUILD_PYTHON)
         add_test(NAME yokai_python
             COMMAND ${CMAKE_COMMAND} -E env
-                "PYTHONPATH=$<TARGET_FILE_DIR:_yokai>"
-                "${Python_EXECUTABLE}" -m unittest discover -s tests -p test_python.py)
+                "PYTHONPATH=${_yokai_python_root}"
+                "${Python_EXECUTABLE}" -m unittest discover -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_python.py)
         set_tests_properties(yokai_python PROPERTIES
-            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+            WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
         add_test(NAME yokai_rule_regression
             COMMAND ${CMAKE_COMMAND} -E env
-                "PYTHONPATH=$<TARGET_FILE_DIR:_yokai>"
-                "${Python_EXECUTABLE}" -m unittest discover -s tests -p test_rules.py)
+                "PYTHONPATH=${_yokai_python_root}"
+                "${Python_EXECUTABLE}" -m unittest discover -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_rules.py)
         set_tests_properties(yokai_rule_regression PROPERTIES
-            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+            WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
         add_test(NAME yokai_pybind
             COMMAND ${CMAKE_COMMAND} -E env
-                "PYTHONPATH=$<TARGET_FILE_DIR:_yokai>"
-                "${Python_EXECUTABLE}" -m unittest discover -s tests -p test_pybind.py)
+                "PYTHONPATH=${_yokai_python_root}"
+                "${Python_EXECUTABLE}" -m unittest discover -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p test_pybind.py)
         set_tests_properties(yokai_pybind PROPERTIES
-            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+            WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
     endif()
 endif()
 

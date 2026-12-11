@@ -1,14 +1,12 @@
 """Yokai simulator, observation snapshots and encoders backed by pybind11."""
 
 from importlib import import_module
+from pkgutil import extend_path
 
-try:
-    _yokai = import_module("._yokai", __name__)
-except ModuleNotFoundError as error:
-    if error.name != __name__ + "._yokai":
-        raise
-    # CMake build trees expose the extension at the build directory root.
-    _yokai = import_module("_yokai")
+# Source checkouts can precede the built package on sys.path (e.g. when running
+# from the repo root). Also search the package directory supplied by PYTHONPATH.
+__path__ = extend_path(__path__, __name__)
+_yokai = import_module("._yokai", __name__)
 
 Action = _yokai.Action
 ActionType = _yokai.ActionType

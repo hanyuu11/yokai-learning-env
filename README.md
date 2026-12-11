@@ -36,15 +36,22 @@ python tests/benchmark_jax.py <参考仓库路径> build-release/yokai_rollout
 
 ```sh
 git submodule update --init third_party/pybind11
-cmake -S . -B build-pybind -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build-pybind
-ctest --test-dir build-pybind --output-on-failure
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 若使用特定 Python，传入 `-DPython_EXECUTABLE=<python路径>`；
 若使用已安装的 pybind11，传入 `-Dpybind11_DIR=<cmake配置目录>`。
-单配置构建时将 `build-pybind` 加入 `PYTHONPATH`，多配置构建时使用其 `Release` 等子目录。
-也可使用 `cmake --install build-pybind --prefix <安装目录>`，
+构建会直接组装完整的 `build/python/yokai_learning_env/` 包，包含原生扩展、
+`__init__.py`、两个 `.pyi` 和 `py.typed`，不需要执行 install。
+将 `build/python` 加入 `PYTHONPATH` 后即可导入。
+多配置生成器分别输出到 `build/python/Release`、`build/python/Debug` 等目录，
+使用与构建配置对应的目录。
+作为大项目子目录构建时，也使用大项目顶层的 `build/python`，而非子项目的构建目录。
+可通过 `-DYOKAI_PYTHON_OUTPUT_DIRECTORY=<目录>` 指定其他输出根目录。
+Python 和类型文件会在每次构建时同步，不依赖 C++ 是否重新链接。
+也可使用 `cmake --install build --prefix <安装目录>`，
 扩展和 Python 包安装到 `<安装目录>/yokai_learning_env`，将 `<安装目录>` 加入 `PYTHONPATH` 即可导入。
 
 ```python
@@ -77,7 +84,7 @@ add_subdirectory(yokai-learning-env)
 
 ## Python 训练
 
-从仓库根目录运行，并将构建目录加入 `PYTHONPATH`（多配置生成器使用其 `Release` 等子目录）。例如 PowerShell 中设置 `$env:PYTHONPATH="$PWD/build-pybind"`。
+从仓库根目录运行，并设置 `$env:PYTHONPATH="$PWD/build/python"`。多配置构建使用 `$PWD/build/python/Release` 等对应目录。
 
 ```python
 import random
@@ -201,8 +208,8 @@ VS Code/Pylance 可通过 `from yokai_learning_env import State, Env` 获取补�
 重新生成可在构建完成后运行（输出为原始版本，需保留上述补充）：
 
 ```sh
-python -m pybind11_stubgen _yokai -o build/generated-stubs --exit-code
+python -m pybind11_stubgen yokai_learning_env._yokai -o build/generated-stubs --exit-code
 ```
 
-需要先安装 `pybind11-stubgen` 并将扩展所在的 `build` 目录加入 `PYTHONPATH`。
+需要先安装 `pybind11-stubgen` 并将完整包的父目录 `build/python` 加入 `PYTHONPATH`。
 包级 `Env` 声明独立维护，生成工具不是普通构建的必需依赖。

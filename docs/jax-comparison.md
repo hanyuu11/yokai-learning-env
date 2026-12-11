@@ -66,7 +66,7 @@
 保持当前 `build` 内依赖环境可用，在仓库根目录的 PowerShell 中：
 
 ```powershell
-$env:PYTHONPATH="$PWD/build"
+$env:PYTHONPATH="$PWD/build/python"
 $env:JAX_PLATFORMS="cpu"
 & ./build/jax-venv/Scripts/python.exe tests/compare_jax.py build/reference-yokai
 & ./build/jax-venv/Scripts/python.exe tests/compare_jax_fixtures.py build/reference-yokai --output build/jax-fixtures.json
